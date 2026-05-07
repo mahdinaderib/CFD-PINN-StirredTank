@@ -1,0 +1,13 @@
+
+wandb/
+/configs/
+/assets/
+/models/
+/dataset/
+filling_tank/
+
+# Ignore Python cache files and directories
+__pycache__/
+*.pyc
+*.pyo
+

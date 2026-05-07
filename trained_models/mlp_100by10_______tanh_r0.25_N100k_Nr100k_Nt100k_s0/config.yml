@@ -1,0 +1,199 @@
+project_name: Stavanger
+job_name: mlp
+wandb_mode: online
+model:
+  seed: 0
+  type: MLP
+  training_constraints:
+    Continuity: false
+    Momentum_x: false
+    Momentum_y: false
+    Momentum_z: false
+    Transport_k: false
+    Transport_om: false
+  testing_constraints:
+    Continuity: true
+    Momentum_x: true
+    Momentum_y: true
+    Momentum_z: true
+    Transport_k-om: false
+  activation: tanh
+  fourier_feature: true
+  outermost_linear: true
+  in_features: 5
+  hidden_features: 100
+  hidden_layers: 10
+  out_features: 11
+  save_dir: /home/nfs/mnaderibeni/staffbuk_mnaderibeni/Stavanger/hqm_rounded_bottom_1phase_degas/models
+train:
+  epochs: 1000
+  implement_continuity_at_epoch: 500
+  implement_Momentum_at_epoch: 600
+  implement_Turbulence_at_epoch: 600  
+  batch_size: 5000
+  lr: 0.001
+  lr_scheduler:
+    step_size: 100
+    gamma: 0.75
+  save: true
+  save_per: 400
+data:
+  seed: 0
+  dir: /home/nfs/mnaderibeni/staffbuk_mnaderibeni/Stavanger/hqm_rounded_bottom_1phase_degas/mat_files_kw/
+  input_keys:
+  - x
+  - 'y'
+  - z
+  parameter_keys:
+    stirring_rate:
+      min: 50.0
+      max: 150.0
+    liquid_height:
+      min: 1.0
+      max: 6.8
+  output_keys:
+  - phase-1-vof
+  - phase-1-x-velocity
+  - phase-1-y-velocity
+  - phase-1-z-velocity
+  - phase-2-vof
+  - phase-2-x-velocity
+  - phase-2-y-velocity
+  - phase-2-z-velocity
+  - Pressure
+  - TurbulentDissipationRate
+  - TurbulentEnergyKinetic
+  test_ratio: 0.25
+  train_ratio: 0.25
+  N_train_per_condition: 100000
+  N_coll_per_condition: 100000
+  rtap_ratio: 0.5
+  N_test_per_condition: 100000
+  gravity:
+  - 0.0
+  - -9.807
+  - 0.0
+  nu:
+  - 1.0048e-06
+  rho:
+  - 998.2
+  rotor_zones:
+  - 5374.0
+  - 5369.0
+  - 5364.0
+  - 5359.0
+  stator_zones:
+  - 5379.0
+  stdize_inputs: true
+  input_mean:
+  - -0.0003003326694710054
+  - 3.426204024430203
+  - -0.00039799625809133364
+  - 95.81777444579804
+  - 3.772628999981638
+  input_std:
+  - 0.3204729367318994
+  - 1.8036982945044568
+  - 0.3187404337899956
+  - 26.287974387597867
+  - 1.750923659834204
+  stdize_outputs: true
+  output_mean:
+  - 0.5626286695479281
+  - -0.00265809983319195
+  - 0.00024310182057802175
+  - 0.0015264083282175082
+  - 0.43737133033397574
+  - -0.0002163939726271211
+  - -0.020991049111264877
+  - 0.002267461667247111
+  - 11727.62866484943
+  - 118.14100925929992
+  - 0.15548016416014068
+  output_std:
+  - 0.49546363681324945
+  - 0.6396543393121881
+  - 0.3109804447832511
+  - 0.6330607870140162
+  - 0.49546363718433856
+  - 0.5669393504554778
+  - 0.2935080091794606
+  - 0.565588593623454
+  - 15394.120962029749
+  - 508.6005523296732
+  - 0.39168990884763977
+  train_data_file_names:
+  - 113.376759rpm_1.862721m.mat
+  - 105.273379rpm_4.176404m.mat
+  - 92.636766rpm_1.608105m.mat
+  - 118.094255rpm_4.143047m.mat
+  - 124.897388rpm_6.839483m.mat
+  - 52.876566rpm_5.076792m.mat
+  - 123.327144rpm_2.458313m.mat
+  - 117.166602rpm_1.909753m.mat
+  - 97.232779rpm_2.291393m.mat
+  - 53.507713rpm_4.238252m.mat
+  - 121.966747rpm_2.90006m.mat
+  - 76.56675rpm_3.837951m.mat
+  - 57.973744rpm_6.071114m.mat
+  - 61.035252rpm_6.390956m.mat
+  - 77.750949rpm_1.71661m.mat
+  - 135.770301rpm_5.836294m.mat
+  - 87.262205rpm_4.999795m.mat
+  - 108.004641rpm_1.550279m.mat
+  test_data_file_names:
+  - 144.626176rpm_3.925511m.mat
+  - 128.908251rpm_2.336072m.mat
+  - 71.934313rpm_4.434154m.mat
+  - 81.184956rpm_3.770235m.mat
+  - 94.986338rpm_2.423354m.mat
+  - 142.232879rpm_6.777456m.mat
+  - 65.544677rpm_1.76904m.mat
+  - 63.626111rpm_5.101802m.mat
+  - 136.402848rpm_2.062802m.mat
+  - 78.89563rpm_2.95287m.mat
+  - 58.864143rpm_5.72179m.mat
+  - 83.103611rpm_6.567481m.mat
+  - 88.80649rpm_6.323817m.mat
+  - 68.454598rpm_2.04817m.mat
+  - 147.130686rpm_6.166033m.mat
+  - 93.436736rpm_5.386238m.mat
+  - 84.343633rpm_5.335823m.mat
+  - 114.526669rpm_6.106744m.mat
+  eval_data_file_names:
+  - 109.499634rpm_3.241125m.mat
+  - 127.920345rpm_5.16893m.mat
+  - 100.257113rpm_1.821111m.mat
+  - 131.788139rpm_4.502434m.mat
+  - 82.827429rpm_4.580423m.mat
+  - 119.816719rpm_6.297173m.mat
+  - 112.013596rpm_1.591836m.mat
+  - 143.574306rpm_5.998182m.mat
+  - 64.028377rpm_2.24018m.mat
+  - 74.391548rpm_3.621906m.mat
+  - 107.632488rpm_1.990673m.mat
+  - 104.423072rpm_5.875333m.mat
+  - 79.580736rpm_4.713277m.mat
+  - 145.551953rpm_6.450985m.mat
+  - 146.290538rpm_3.042873m.mat
+  - 91.225121rpm_3.04847m.mat
+  - 98.694677rpm_4.342702m.mat
+  - 126.631021rpm_2.773616m.mat
+  - 101.82472rpm_3.573618m.mat
+  - 115.516634rpm_3.277472m.mat
+  - 138.661283rpm_4.4085m.mat
+  - 102.039428rpm_1.487155m.mat
+  - 149.550746rpm_3.158471m.mat
+  - 129.973276rpm_1.356848m.mat
+  - 59.755327rpm_5.981962m.mat
+  - 125.131189rpm_4.309882m.mat
+  - 140.3989rpm_4.832445m.mat
+  - 137.009846rpm_2.845624m.mat
+  - 67.340789rpm_6.746646m.mat
+  - 54.444983rpm_2.760585m.mat
+  - 75.950089rpm_4.767121m.mat
+  - 133.401403rpm_3.70798m.mat
+  - 96.586569rpm_2.183385m.mat
+  - 73.787839rpm_4.603896m.mat
+  - 148.279024rpm_2.703973m.mat
+  - 70.52321rpm_6.632135m.mat

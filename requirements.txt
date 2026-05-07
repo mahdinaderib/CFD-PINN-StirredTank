@@ -1,0 +1,8 @@
+matplotlib==3.10.9
+numpy==2.4.4
+omegaconf==2.3.0
+pandas==3.0.2
+scipy==1.17.1
+torch==2.6.0+cpu
+tqdm==4.67.1
+wandb==0.26.1

@@ -1,0 +1,68 @@
+
+project_name: 'dev'
+job_name : 'MLP'
+wandb_mode:  'disabled' 
+
+model:
+  seed: 0  
+  type : MLP 
+
+  training_constraints: {"Continuity": False, "Momentum_x": False, "Momentum_y": False, "Momentum_z": False, "Transport_k-om": False}
+  testing_constraints: {"Continuity": False, "Momentum_x": False, "Momentum_y": False, "Momentum_z": False, "Transport_k-om": False}
+  
+
+  activation : tanh
+  fourier_feature: True
+  outermost_linear: true
+
+  in_features : 5    # = len(data.input_keys) + len(parameter_keys.keys())
+  hidden_features: 100 
+  hidden_layers: 10
+  out_features: 11   # =len(data.output_keys)
+  save_dir: "./models"
+  
+train:
+  epochs: 100
+  
+  implement_continuity_at_epoch: 50 # should be a multiple of 10
+  implement_Momentum_at_epoch: 50   # should be a multiple of 10
+  implement_Turbulence_at_epoch: 50 # should be a multiple of 10
+
+  batch_size : 5000
+  lr : 1e-3
+  lr_scheduler:
+    step_size: 100
+    gamma : 0.75
+  save : True
+  save_per : 50 #iterations
+
+data:
+  seed: 0
+  dir: "./dataset/"
+  input_keys:  [x, y, z] 
+  parameter_keys : {stirring_rate: {min: 50., max: 150.}, liquid_height : {min: 1. , max: 6.8}}
+  output_keys: [phase-1-vof, phase-1-x-velocity, phase-1-y-velocity, phase-1-z-velocity, 
+                phase-2-vof, phase-2-x-velocity, phase-2-y-velocity, phase-2-z-velocity, Pressure, "TurbulentDissipationRate","TurbulentEnergyKinetic"] #absolute-pressure
+
+  test_ratio: 0.25  # 25% of the dataset: 18 samples 
+  train_ratio: 0.1 # 10% of the dataset: 7 samples
+
+  N_train_per_condition: 100000
+  N_coll_per_condition : 100000
+  rtap_ratio: 0.5     # #rottor_to_#all_points_ratio
+  N_test_per_condition: 100000
+  
+  gravity: [0., -9.807, 0.]
+  nu: [0.0000010048]
+  rho: [998.2]
+  
+  rotor_zones : [5374.0, 5369.0, 5364.0, 5359.0] # rotor zone numbers extracted from ansys fluent
+  stator_zones: [5379.0]                         # stator zone numbers extracted from ansys fluent
+
+  stdize_inputs: True
+  input_mean: null
+  input_std:  null
+
+  stdize_outputs: True
+  output_mean: null
+  output_std:  null
